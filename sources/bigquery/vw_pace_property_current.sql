@@ -1,0 +1,1 @@
+select * from dev_hotel_analytics.vw_pace_property_current

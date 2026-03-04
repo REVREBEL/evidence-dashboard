@@ -1,0 +1,1 @@
+select * from dev_hotel_analytics.snap_pace_property

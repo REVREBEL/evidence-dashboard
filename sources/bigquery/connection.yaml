@@ -1,0 +1,9 @@
+# This file was automatically generated
+name: bigquery
+type: bigquery
+options:
+  authenticator: service-account
+  location: us-central1
+  project_id: devrebel-big-query-database
+  dataset: dev_hotel_analytics
+  include_views: true
