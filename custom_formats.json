@@ -1,0 +1,27 @@
+[
+    {
+        "name": "usd_whole",
+        "formatTag": "usd0",
+        "valueType": "number"
+    },
+    {
+        "name": "usd_whole_var",
+        "formatTag": "+ $#,##0;- $#,##0",
+        "valueType": "number"
+    },
+    {
+        "name": "num_whole",
+        "formatTag": "#,##0",
+        "valueType": "number"
+    },
+    {
+        "name": "num_whole_var",
+        "formatTag": "+ #,##0;- #,##0",
+        "valueType": "number"
+    },
+    {
+        "name": "pct_var",
+        "formatTag": "+ #,##0.0%;- #,##0.0%",
+        "valueType": "number"
+    }
+]
