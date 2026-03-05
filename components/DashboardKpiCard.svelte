@@ -2,7 +2,7 @@
     import { onMount, onDestroy } from "svelte";
     import { createRoot } from "react-dom/client";
     import { KpiCard } from "./devlink/KpiCard";
-    import "./devlink/global.css";
+    import "./devlink/KpiCard.module.css";
 
     import { fmt } from "@evidence-dev/component-utilities/formatting";
 
@@ -109,57 +109,50 @@
                     primary_metric_value,
                     primary_metric_fmt,
                 ),
-                primaryMetricPrimaryMetricVarSlot: resolveAndFormat(
-                    primary_metric_var,
-                    primary_metric_var_fmt,
+                primaryMetricPrimaryMetricVarSlot: React.default.createElement(
+                    "span",
+                    { className: getVarianceClass(primary_metric_var) },
+                    resolveAndFormat(
+                        primary_metric_var,
+                        primary_metric_var_fmt,
+                    ),
                 ),
-                primaryMetricPrimaryMetricVarRuntimeProps: {
-                    className: getVarianceClass(primary_metric_var),
-                },
                 metric1SubMetricSlot: resolveAndFormat(
                     metric1_value,
                     metric1_fmt,
                 ),
-                metric1SubMetricVarSlot: resolveAndFormat(
-                    metric1_var,
-                    metric1_var_fmt,
+                metric1SubMetricVarSlot: React.default.createElement(
+                    "span",
+                    { className: getVarianceClass(metric1_var) },
+                    resolveAndFormat(metric1_var, metric1_var_fmt),
                 ),
-                metric1MetricVarRuntimeProps: {
-                    className: getVarianceClass(metric1_var),
-                },
                 metric2SubMetricSlot: resolveAndFormat(
                     metric2_value,
                     metric2_fmt,
                 ),
-                metric2SubMetricVarSlot: resolveAndFormat(
-                    metric2_var,
-                    metric2_var_fmt,
+                metric2SubMetricVarSlot: React.default.createElement(
+                    "span",
+                    { className: getVarianceClass(metric2_var) },
+                    resolveAndFormat(metric2_var, metric2_var_fmt),
                 ),
-                metric2SubMetricVarRuntimeProps: {
-                    className: getVarianceClass(metric2_var),
-                },
                 metric3SubMetricSlot: resolveAndFormat(
                     metric3_value,
                     metric3_fmt,
                 ),
-                metric3SubMetricVarSlot: resolveAndFormat(
-                    metric3_var,
-                    metric3_var_fmt,
+                metric3SubMetricVarSlot: React.default.createElement(
+                    "span",
+                    { className: getVarianceClass(metric3_var) },
+                    resolveAndFormat(metric3_var, metric3_var_fmt),
                 ),
-                metric3SubMetricVarRuntimeProps: {
-                    className: getVarianceClass(metric3_var),
-                },
                 metric4SubMetricSlot: resolveAndFormat(
                     metric4_value,
                     metric4_fmt,
                 ),
-                metric4SubMetricVarSlot: resolveAndFormat(
-                    metric4_var,
-                    metric4_var_fmt,
+                metric4SubMetricVarSlot: React.default.createElement(
+                    "span",
+                    { className: getVarianceClass(metric4_var) },
+                    resolveAndFormat(metric4_var, metric4_var_fmt),
                 ),
-                metric4SubMetricVarRuntimeProps: {
-                    className: getVarianceClass(metric4_var),
-                },
                 // Bridge Svelte Slots to React children using a ref callback
                 chart1ChartSlot: React.default.createElement("div", {
                     style: { width: "100%", height: "100%" },
@@ -176,7 +169,6 @@
                     },
                 }),
             };
-
             root.render(React.default.createElement(KpiCard, props));
         });
     }

@@ -2,8 +2,6 @@
 
 <style>
 
-
-
 .kpi-card {
   background: white;
   border-radius: var(--radius-sm-radius);

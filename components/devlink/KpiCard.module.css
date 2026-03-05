@@ -1,13 +1,105 @@
+:root {
+  --primary: #163666;
+  --primary-fade: color-mix(in srgb, var(--primary) 80%, white 20%);
+  --primary-inverse-fade: color-mix(in srgb, var(--primary-inverse) 80%, white 30%);
+  --primary-inverse: #b2d3de;
+  --color-1: #047c97;
+  --color-1-fade: color-mix(in srgb, var(--color-1) 80%, white 20%);
+  --color-1-inverse-fade: color-mix(in srgb, var(--color-1-inverse) 90%, black 10%);
+  --color-1-inverse: #eff5f6;
+  --color-2: #00a6b6;
+  --color-2-fade: color-mix(in srgb, var(--color-2) 80%, white 20%);
+  --color-2-inverse: #faca78;
+  --color-2-inverse-fade: color-mix(in srgb, var(--color-2-inverse) 80%, white 20%);
+  --color-3: #71c9c5;
+  --color-3-fade: color-mix(in srgb, var(--color-3) 80%, white 20%);
+  --color-3-inverse: #8e456a;
+  --color-3-inverse-fade: color-mix(in srgb, var(--color-3-inverse) 80%, white 20%);
+  --color-4: #b2d3de;
+  --color-4-fade: color-mix(in srgb, var(--primary) 80%, white 20%);
+  --color-4-inverse-fade: color-mix(in srgb, var(--primary) 80%, white 20%);
+  --color-4-inverse: #163666;
+  --color-5: #faca78;
+  --color-5-fade: color-mix(in srgb, var(--primary) 80%, white 20%);
+  --color-5-inverse-fade: color-mix(in srgb, var(--color-5-inverse) 90%, white 10%);
+  --color-5-inverse: #163666;
+  --color-6-fade: color-mix(in srgb, var(--color-6) 80%, white 20%);
+  --color-6-inverse-fade: color-mix(in srgb, var(--color-6-inverse) 80%, white 20%);
+  --color-6-inverse: #163666;
+  --color-6: #f37d59;
+  --color-7-fade: color-mix(in srgb, var(--color-7) 85%, black 15%);
+  --color-7-inverse-fade: color-mix(in srgb, var(--color-4-inverse) 85%, black 15%);
+  --color-7-inverse: #b2d3de;
+  --color-7: #e05047;
+  --color-8-fade: color-mix(in srgb, var(--color-8) 80%, white 20%);
+  --color-8-inverse-fade: color-mix(in srgb, var(--color-8-inverse) 80%, white 20%);
+  --color-8-inverse: #b2d3de;
+  --color-8: #8e456a;
+  --color-9: #eff5f6;
+  --color-9-fade: color-mix(in srgb, var(--color-9) 80%, white 20%);
+  --color-9-inverse-fade: color-mix(in srgb, var(--color-9-inverse) 80%, white 20%);
+  --color-9-inverse: #163666;
+  --color-grey-1: #ababab;
+  --color-grey-2: #575757;
+  --color-grey-3: #2e2e2e;
+  --color-placeholder: var(--color-3);
+  --color-muted: var(--grey-1);
+  --color-warning: var(--color-5);
+  --color-alert: var(--color-7);
+  --color-success: var(--color-3);
+  --color-danger: var(--color-7);
+  --color-error: var(--color-7);
+  --color-disabled: var(--color-grey-2);
+
+  --primary: #163666;
+  --metric-font-weight: 300;
+  --metric-label-font: Khand, Impact, sans-serif;
+  --primary-mertic-font-weight: 700;
+  --kpi-card-border-radius: 8px;
+}
+
+.w-layout-blockcontainer {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 940px;
+}
+
+.w-container {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 940px;
+}
+
+.w-layout-hflex {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: row;
+}
+
+.w-layout-vflex {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+}
+
 .container {
   max-width: 800px;
   padding: 1rem;
-
   border-style: solid;
   border-width: 1.5px;
-  border-color: hsla(0, 0.00%, 67.06%, 0.50);
-  border-radius: var(--kpi-card-border-raduis);
+  border-color: rgba(171, 171, 171, 0.5);
+  border-top-left-radius: var(--kpi-card-border-radius);
+  border-top-right-radius: var(--kpi-card-border-radius);
+  border-bottom-left-radius: var(--kpi-card-border-radius);
+  border-bottom-right-radius: var(--kpi-card-border-radius);
+  background-color: #ffffff;
+}
 
-  background-color: white;
+@media screen and (max-width: 767px) {
+  .container {
+    padding: 10px;
+  }
 }
 
 @media screen and (max-width: 767px) {
@@ -52,7 +144,6 @@
 .kpi-card_label.is-primary {
   margin-top: 0px;
   margin-bottom: 0px;
-
   font-family: var(--metric-label-font);
   color: var(--primary);
   font-size: 4rem;
@@ -68,8 +159,9 @@
 
 .kpi-card_metric-wrapper {
   display: flex;
+  flex-flow: column;
   justify-content: flex-start;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .kpi-card_metric {
@@ -79,7 +171,6 @@
 
 .kpi-card_metric.is-primary {
   align-self: center;
-
   font-family: var(--metric-font);
   color: var(--primary);
   font-size: 3rem;
@@ -96,9 +187,7 @@
 }
 
 .kpi-card_delta {
-  padding-left: 0.5rem;
-  align-self: center;
-
+  align-self: flex-start;
   font-family: var(--metric-font);
   color: var(--primary);
   font-size: 0.95rem;
@@ -141,14 +230,14 @@
   align-self: stretch;
 }
 
-.kpi-card_rght {
+.kpi-card_right {
+  min-width: 60%;
   padding-left: 20px;
   justify-content: space-between;
   align-items: stretch;
   align-self: stretch;
-  flex: 1;
-  grid-column-gap: 0.5rem;
-  grid-row-gap: 0.5rem;
+  flex: 1 1 0%;
+  gap: 0.5rem;
 }
 
 .kpi-card_chart-wrapper {

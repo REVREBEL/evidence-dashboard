@@ -1,25 +1,8 @@
 ---
 title: Overview
 ---
+<LastRefreshed prefix="Data last updated"/>
 
-<!-- @format -->
-
-<style>
-
-.kpi-card {
-  background: white;
-  border-radius: var(--radius-sm-radius);
-  border: 1px solid var(--primary);
-  padding: 1.5rem 2rem;
-  display: grid;
-  grid-auto-columns: 1fr;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto auto auto;
-  gap: 16px;
-  position: relative;
-}
-
-</style>
 
 
 ```sql properties
@@ -168,29 +151,29 @@ ORDER BY 1
 <DashboardKpiCard 
     data={all_kpis}
     primary_metric_value="revenue_cy"
-    primary_metric_fmt="usd_whole"
+    primary_metric_fmt="usd0"
     primary_metric_var="revenue_var"
-    primary_metric_var_fmt="usd_whole_var"
+    primary_metric_var_fmt="usd0"
     
     metric1_value="occ_cy"
     metric1_fmt="pct"
     metric1_var="occ_var"
-    metric1_var_fmt="pct_var"
+    metric1_var_fmt="pct1"
     
     metric2_value="rooms_cy"
-    metric2_fmt="num_whole"
+    metric2_fmt="num0"
     metric2_var="rooms_var"
-    metric2_var_fmt="num_whole_var"
+    metric2_var_fmt="num0"
     
     metric3_value="adr_cy"
-    metric3_fmt="usd"
+    metric3_fmt="usd2"
     metric3_var="adr_var"
-    metric3_var_fmt="usd_var"
+    metric3_var_fmt="usd2"
     
     metric4_value="revpar_cy"
-    metric4_fmt="usd"
+    metric4_fmt="usd2"
     metric4_var="revpar_var"
-    metric4_var_fmt="usd_var"
+    metric4_var_fmt="usd2"
 >
     <div slot="chart1" class="kpi-right-top" style="width: 100%; height: 100%;">
         <ECharts config={{
@@ -234,13 +217,478 @@ ORDER BY 1
     </div>
 </DashboardKpiCard>
 
-## Revenue by Segment
 
-<BarChart 
-    data={revenue_by_segment} 
-    x=segment_group 
-    y=total_revenue 
-    fmt=usd
-    title="Revenue On The Books by Segment Group"
-    swapXY={true}
-/>
+
+
+<style>
+  :root {
+  --primary: #163666;
+  --primary-fade: color-mix(in srgb, var(--primary) 80%, white 20%);
+  --primary-inverse-fade: color-mix(in srgb, var(--primary-inverse) 80%, white 30%);
+  --primary-inverse: #b2d3de;
+  --color-1: #047c97;
+  --color-1-fade: color-mix(in srgb, var(--color-1) 80%, white 20%);
+  --color-1-inverse-fade: color-mix(in srgb, var(--color-1-inverse) 90%, black 10%);
+  --color-1-inverse: #eff5f6;
+  --color-2: #00a6b6;
+  --color-2-fade: color-mix(in srgb, var(--color-2) 80%, white 20%);
+  --color-2-inverse: #faca78;
+  --color-2-inverse-fade: color-mix(in srgb, var(--color-2-inverse) 80%, white 20%);
+  --color-3: #71c9c5;
+  --color-3-fade: color-mix(in srgb, var(--color-3) 80%, white 20%);
+  --color-3-inverse: #8e456a;
+  --color-3-inverse-fade: color-mix(in srgb, var(--color-3-inverse) 80%, white 20%);
+  --color-4: #b2d3de;
+  --color-4-fade: color-mix(in srgb, var(--primary) 80%, white 20%);
+  --color-4-inverse-fade: color-mix(in srgb, var(--primary) 80%, white 20%);
+  --color-4-inverse: #163666;
+  --color-5: #faca78;
+  --color-5-fade: color-mix(in srgb, var(--primary) 80%, white 20%);
+  --color-5-inverse-fade: color-mix(in srgb, var(--color-5-inverse) 90%, white 10%);
+  --color-5-inverse: #163666;
+  --color-6-fade: color-mix(in srgb, var(--color-6) 80%, white 20%);
+  --color-6-inverse-fade: color-mix(in srgb, var(--color-6-inverse) 80%, white 20%);
+  --color-6-inverse: #163666;
+  --color-6: #f37d59;
+  --color-7-fade: color-mix(in srgb, var(--color-7) 85%, black 15%);
+  --color-7-inverse-fade: color-mix(in srgb, var(--color-4-inverse) 85%, black 15%);
+  --color-7-inverse: #b2d3de;
+  --color-7: #e05047;
+  --color-8-fade: color-mix(in srgb, var(--color-8) 80%, white 20%);
+  --color-8-inverse-fade: color-mix(in srgb, var(--color-8-inverse) 80%, white 20%);
+  --color-8-inverse: #b2d3de;
+  --color-8: #8e456a;
+  --color-9: #eff5f6;
+  --color-9-fade: color-mix(in srgb, var(--color-9) 80%, white 20%);
+  --color-9-inverse-fade: color-mix(in srgb, var(--color-9-inverse) 80%, white 20%);
+  --color-9-inverse: #163666;
+  --color-grey-1: #ababab;
+  --color-grey-2: #575757;
+  --color-grey-3: #2e2e2e;
+  --color-placeholder: var(--color-3);
+  --color-muted: var(--grey-1);
+  --color-warning: var(--color-5);
+  --color-alert: var(--color-7);
+  --color-success: var(--color-3);
+  --color-danger: var(--color-7);
+  --color-error: var(--color-7);
+  --color-disabled: var(--color-grey-2);
+  --primary: #163666;
+  --metric-label-font: Khand, Impact, sans-serif;
+  --metric-font: Supreme, Tahoma, sans-serif;
+  --primary-mertic-font-weight: 700;
+  --metric-font-weight: 300;
+  --kpi-card-border-radius: 8px;
+}
+
+.w-layout-blockcontainer {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 940px;
+}
+
+.w-container {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 940px;
+}
+
+.w-layout-hflex {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: row;
+}
+.w-layout-vflex {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 800px;
+  padding: 1rem;
+  border-style: solid;
+  border-width: 1.5px;
+  border-color: rgba(171, 171, 171, 0.5);
+  border-top-left-radius: var(--kpi-card-border-radius);
+  border-top-right-radius: var(--kpi-card-border-radius);
+  border-bottom-left-radius: var(--kpi-card-border-radius);
+  border-bottom-right-radius: var(--kpi-card-border-radius);
+  background-color: #ffffff;
+}
+
+@media screen and (max-width: 767px) {
+  .container {
+    padding: 10px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .container {
+    padding: 10px;
+  }
+}
+
+.kpi-card {
+  height: 100%;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.kpi-card_left {
+  min-width: 40%;
+  justify-content: center;
+  align-items: flex-start;
+  flex: 0 auto;
+}
+
+.kpi-card_top {
+  padding-top: 1rem;
+  justify-content: space-between;
+  align-self: stretch;
+}
+
+.kpi-card_label {
+  font-family: Khand;
+  color: var(--primary);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.kpi-card_label.is-secondary {
+  font-family: var(--metric-label-font);
+  color: var(--primary);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.kpi-card_label.is-primary {
+  margin-top: 0px;
+  margin-bottom: 0px;
+  font-family: var(--metric-label-font);
+  color: var(--primary);
+  font-size: 4rem;
+  line-height: 1.25;
+  font-weight: var(--primary-label-font-weight);
+}
+
+.kpi-card_label.is-secondary-font {
+  font-family: var(--metric-font);
+  font-weight: 400;
+  text-transform: none;
+}
+
+.kpi-card_metric-wrapper {
+  display: flex;
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.kpi-card_metric {
+  font-family: 'General Sans';
+  font-weight: 300;
+}
+
+.kpi-card_label.is-primary {
+  margin-top: 0px;
+  margin-bottom: 0px;
+  font-family: var(--metric-label-font);
+  color: var(--primary);
+  font-size: 4rem;
+  line-height: 1.25;
+  font-weight: var(--primary-mertic-font-weight);
+}
+
+.kpi-card_metric.is-secondary {
+  font-family: var(--metric-font);
+  color: var(--primary);
+  font-size: 1.5rem;
+  line-height: 1.5;
+  font-weight: var(--metric-font-weight);
+}
+
+.kpi-card_delta {
+  align-self: flex-start;
+  font-family: var(--metric-font);
+  color: var(--primary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-weight: var(--metric-font-weight);
+}
+
+.is-positive {
+  color: var(--color-2);
+}
+
+.is-negative {
+  color: var(--color-7);
+}
+
+.kpi-card_middle {
+  display: flex;
+  max-height: 300px;
+  align-items: center;
+  align-self: stretch;
+  flex: 1;
+}
+
+.kpi-card_primary-metric {
+  display: flex;
+  width: 100%;
+  padding-top: 15px;
+  padding-bottom: 25px;
+  flex-direction: column;
+  justify-content: center;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  align-self: center;
+  order: -9999;
+}
+
+.kpi-card_bottom {
+  padding-bottom: 1rem;
+  justify-content: space-between;
+  align-self: stretch;
+}
+
+.kpi-card_right {
+  min-width: 60%;
+  padding-left: 20px;
+  justify-content: space-between;
+  align-items: stretch;
+  align-self: stretch;
+  flex: 1 1 0%;
+  gap: 0.5rem;
+}
+
+.kpi-card_chart-wrapper {
+  padding: 1rem;
+  align-self: stretch;
+  border-radius: 8px;
+  background-color: var(--color-9);
+}
+
+.kpi-card_chart-wrapper.is-chart-1 {
+  flex: 1;
+}
+
+.kpi-card_chart-wrapper.is-chart-2 {
+  height: 35%;
+}
+
+.kpi-card_chart {
+
+
+}
+
+.kpi-card_chart is-donut-chart {
+
+}
+.kpi-card_chart.is-bar-chart {
+    height: 150px;
+}
+
+.variable-classes {
+  display: none;
+}
+
+
+.kpi-bars {
+  height: 42px;
+  display: grid;
+  grid-template-columns: repeat(36, 1fr);
+  gap: 2px;
+}
+.kpi-bars {
+  background: var(--color-4);
+  border-radius: 1px;
+}
+.ring {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: conic-gradient(var(--color-1) calc(var(--pct) * 1turn), var(--color-3) 0);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--color-1), var(--color-1), var(--color-1), 0 0 var(--color-1);
+}
+
+.ring-inner {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 8px;
+}
+.ring-metric-wrapper {
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  row-gap: 0.5rem;
+}
+
+.ring-value {
+  font-family: var(--font-base);
+  font-weight: 400;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--primary);
+  text-transform: uppercase;
+  padding-top: .35rem;
+}
+
+.ring-label {
+  color: var(--primary) !important;
+  font-family: var(--font-headline) !important;
+  font-weight: var(--semi-bold);
+  line-height: .95;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: .75rem;
+  color: var(--primary)
+}
+
+
+.kpi-right-top {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  justify-self: center;
+  padding-top: 1rem;
+}
+
+.kpi-right-bottom {
+  grid-column: 2;
+  grid-row: 3;
+  width: 100%;
+  height: 90px;
+  max-height: 90px;
+  padding-bottom: 12px;
+  position: relative;
+  align-self: end;
+  overflow: hidden;
+}
+</style>
+
+<div class="w-layout-blockcontainer container w-container">
+<div class="w-layout-hflex kpi-card">
+  <div class="w-layout-vflex kpi-card_left">
+    <div class="w-layout-hflex kpi-card_top">
+      <div class="kpi-card_sub-metric">
+        <div class="kpi-card_label is-secondary">Occupancy<br></div>
+        <div class="w-layout-vflex kpi-card_metric-wrapper">
+          <div class="kpi-card_metric is-secondary">
+            {fmt(all_kpis[0].occ_budget, 'pct1')}
+          </div>
+          <div class="kpi-card_delta">
+            <span class="{all_kpis[0].occ_budget_var>= 0 ? 'text-positive' : 'text-negative'}"> {all_kpis[0].occ_budget_var >= 0 ? '▲' : '▼'} {fmt(all_kpis[0].occ_budget_var, 'pct1')} vs PY </span>
+          </div>
+        </div>
+      </div>
+      <div class="kpi-card_sub-metric">
+        <div class="kpi-card_label is-secondary">Rooms</div>
+        <div class="w-layout-vflex kpi-card_metric-wrapper">
+          <div class="kpi-card_metric is-secondary">
+            {fmt(all_kpis[0].rooms_budget, 'num0')}
+          </div>
+          <div class="kpi-card_delta">
+            <span class="{all_kpis[0].rooms_budget_var>= 0 ? 'text-positive' : 'text-negative'}"> {all_kpis[0].rooms_budget_var >= 0 ? '▲' : '▼'} {fmt(all_kpis[0].rooms_budget_var, 'num0')} vs PY </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kpi-card_middle">
+      <div class="kpi-card_primary-metric">
+        <div class="w-layout-vflex flex-block">
+          <h1 class="kpi-card_label is-primary">Budget</h1>
+        </div>
+        <div class="kpi-card_metric-wrapper">
+          <div class="kpi-card_metric is-primary">
+            {fmt(all_kpis[0].rev_budget, 'usd0')}
+
+          </div>
+          <div class="kpi-card_delta">
+            <span class="{all_kpis[0].revenue_budget_var <= 0?'text-positive':'text-negative' }"> {all_kpis[0].revenue_budget_var <= 0 ?'▲':'▼' } {fmt(all_kpis[0].revenue_budget_var * -1,'usd0k')} vs Budget
+                </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="w-layout-hflex kpi-card_bottom">
+      <div class="kpi-card_sub-metric">
+        <div class="kpi-card_label is-secondary">ADR</div>
+        <div class="w-layout-vflex kpi-card_metric-wrapper">
+          <div class="kpi-card_metric is-secondary">
+            {fmt(all_kpis[0].adr_budget, 'usd0')}
+          </div>
+          <div class="kpi-card_delta">
+            <span class="{all_kpis[0].adr_budget_var>= 0 ? 'text-positive' : 'text-negative'}"> {all_kpis[0].adr_budget_var >= 0 ? '▲' : '▼'} {fmt(all_kpis[0].adr_budget_var, 'usd0')} vs PY</span>
+          </div>
+        </div>
+      </div>
+      <div class="kpi-card_sub-metric">
+        <div class="kpi-card_label is-secondary">REVPAR</div>
+        <div class="w-layout-vflex kpi-card_metric-wrapper">
+          <div class="kpi-card_metric is-secondary">
+            {fmt(all_kpis[0].revpar_budget,'usd0')}
+          </div>
+          <div class="kpi-card_delta">
+            <span class="{all_kpis[0].revpar_budget_var>= 0? 'text-positive' : 'text-negative'}"> {all_kpis[0].revpar_budget_var >= 0 ? '▲' : '▼'} {fmt(all_kpis[0].revpar_budget_var, 'usd0')} vs PY </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="w-layout-vflex kpi-card_right">
+    <div class="kpi-card_chart-wrapper is-chart-1">
+      <div class="kpi-card_chart is-donut-chart">
+        <ECharts config={{
+          series: [{
+          type: 'pie' ,
+          radius: ['55%', '85%' ],
+          avoidLabelOverlap: false,
+          label: {
+          show: true,
+          position: 'center' ,
+          formatter: `{value|${fmt(all_kpis[0].budget_reach_amount, 'usd0' )}}\n{label|REVENUE REACH}`,
+          rich: {
+          value: { fontSize: 24, fontWeight: 300, color: '#163666' , fontFamily: 'Supreme' },
+          label: { fontSize: 16, fontWeight: 'bold' , color: '#163666' , fontFamily: 'Khand' , padding: [5, 0] }
+          }
+          },
+          data: [
+          { value: all_kpis[0].budget_reach_amount, itemStyle: { color: '#163666' } },
+          { value: (all_kpis[0].rev_budget - all_kpis[0].budget_reach_amount), itemStyle: { color: '#71c9c5' } }
+          ]
+          }]
+          }} />
+      </div>
+    </div>
+    <div class="kpi-card_chart-wrapper is-chart-2">
+      <div class="kpi-card_chart is-bar-chart">
+        <BarChart
+            data={daily_ticks}
+            x=stay_date
+            y="Budgeted Rooms"
+            fillColor="light-green"
+            yAxisLabels=false
+            xAxisLabels=false
+            yBaseline=false
+            xBaseline=false
+            xGridlines=false
+            yGridlines=false
+            barWidth={1}
+            chartAreaHeight={80}
+            echartsOptions={{ backgroundColor: 'transparent' }}
+        /> 
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+

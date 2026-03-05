@@ -5,8 +5,18 @@
         "valueType": "number"
     },
     {
+        "name": "usd_decimal",
+        "formatTag": "usd0.00",
+        "valueType": "number"
+    },
+    {
         "name": "usd_whole_var",
         "formatTag": "+ $#,##0;- $#,##0",
+        "valueType": "number"
+    },
+    {
+        "name": "usd_decimal_var",
+        "formatTag": "+ $#,##0.00;- $#,##0.00",
         "valueType": "number"
     },
     {
